@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f0eadb;
+  background: #09110f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+button { font: inherit; }
+
+.experience {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #09110f;
+}
+.canvas-shell, .canvas-shell canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.experience::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(3,8,7,.82) 0%, rgba(3,8,7,.38) 42%, transparent 78%),
+              linear-gradient(0deg, rgba(3,8,7,.58), transparent 35%, rgba(3,8,7,.2));
+}
+.brand, .intro-copy, .bottom-note, .skip-button, .touch-controls, .arrival-screen {
+  position: absolute;
+  z-index: 2;
+}
+.brand {
+  top: 34px;
+  left: clamp(22px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: .22em;
+  font-weight: 600;
+}
+.brand-mark { color: #c5a66a; font-size: 20px; }
+.intro-copy {
+  left: clamp(22px, 8vw, 124px);
+  top: 50%;
+  transform: translateY(-47%);
+  max-width: 580px;
+}
+.eyebrow {
+  color: #c4a66e;
+  font-size: 10px;
+  letter-spacing: .24em;
+  font-weight: 600;
+}
+h1 {
+  margin: 22px 0 18px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(42px, 6.2vw, 82px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+h1 em { color: #c9b78d; font-weight: 400; }
+.instruction { color: rgba(240,234,219,.78); font-size: 16px; letter-spacing: .025em; }
+.desktop-hint { display: flex; align-items: center; gap: 8px; margin-top: 30px; color: #c6c0ae; font-size: 9px; letter-spacing: .2em; }
+kbd {
+  min-width: 29px;
+  padding: 7px 9px;
+  border: 1px solid rgba(229,220,196,.34);
+  border-radius: 5px;
+  background: rgba(10,17,14,.4);
+  color: #f0eadb;
+  text-align: center;
+  font: 12px "DM Sans", sans-serif;
+}
+.bottom-note {
+  bottom: 35px;
+  left: clamp(22px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(231,224,207,.62);
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+.pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #9ed9b7; box-shadow: 0 0 14px #9ed9b7; }
+.skip-button {
+  right: 30px;
+  top: 30px;
+  border: 1px solid rgba(225,218,197,.25);
+  border-radius: 30px;
+  padding: 11px 16px;
+  color: #eee8d8;
+  background: rgba(10,16,14,.35);
+  cursor: pointer;
+  font-size: 11px;
+  backdrop-filter: blur(12px);
+}
+.skip-button span { margin-left: 9px; color: #c7a66c; }
+.touch-controls { display: none; bottom: 24px; right: 22px; align-items: center; gap: 8px; }
+.touch-controls button {
+  width: 49px; height: 49px;
+  border: 1px solid rgba(232,223,201,.35);
+  border-radius: 14px;
+  background: rgba(10,17,14,.62);
+  color: #f4eddb;
+  font-size: 23px;
+  touch-action: none;
+  backdrop-filter: blur(12px);
+}
+.vertical-controls { display: flex; flex-direction: column; gap: 8px; }
+.arrival-screen {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(8,22,18,.7), rgba(3,8,7,.94));
+  animation: arrive 1.5s ease both;
+}
+.arrival-screen h1 { font-size: clamp(48px, 8vw, 100px); }
+.arrival-screen > p:not(.eyebrow) { color: rgba(240,234,219,.72); }
+.arrival-caption { position: absolute; bottom: 32px; color: #c4a66e; font-size: 9px; letter-spacing: .24em; }
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .touch-controls { display: flex; }
+  .desktop-hint { display: none; }
+  .intro-copy { top: 39%; max-width: 88%; }
+  .intro-copy h1 { font-size: clamp(39px, 11vw, 66px); }
+  .instruction { max-width: 230px; font-size: 14px; }
+  .brand { top: 22px; }
+  .skip-button { top: 18px; right: 18px; }
+  .bottom-note { bottom: 35px; font-size: 8px; }
+}
+@media (max-width: 420px) {
+  .touch-controls { right: 14px; bottom: 16px; gap: 5px; }
+  .touch-controls button { width: 43px; height: 43px; }
+  .bottom-note { left: 16px; bottom: 28px; max-width: 110px; line-height: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+}
